@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Study District | Study Planner</title>
+
+<style>
+
+/* ==============================
+   AQUAMARINE DESIGN SYSTEM
+============================== */
+
+:root {
+    --aqua: #7fffd4;
+    --cyan: #00d9ff;
+    --blue: #0077ff;
+    --black: #05090e;
+    --glass: rgba(10, 32, 43, 0.65);
+    --border: rgba(127, 255, 212, 0.25);
+    --text: #efffff;
+    --muted: #a6c5cd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--black);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ==============================
+   MOVING BACKGROUND
+============================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(0, 217, 255, 0.13),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(127, 255, 212, 0.10),
+            transparent 40%
+        ),
+        #05090e;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(85px);
+    animation: orbFloat 16s ease-in-out infinite alternate;
+}
+
+.orb1 {
+    width: 350px;
+    height: 350px;
+    background: rgba(0, 217, 255, 0.22);
+    top: 5%;
+    left: -10%;
+}
+
+.orb2 {
+    width: 400px;
+    height: 400px;
+    background: rgba(0, 119, 255, 0.16);
+    bottom: 0;
+    right: -10%;
+    animation-delay: -7s;
+}
+
+@keyframes orbFloat {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(130px, 100px);
+    }
+}
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 20px 6%;
+
+    background: rgba(5, 12, 19, 0.85);
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--aqua);
+    font-weight: 900;
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: white;
+}
+
+nav a {
+    color: #d8faff;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--aqua);
+}
+
+/* ==============================
+   INTRO COVER
+============================== */
+
+.hero {
+    min-height: 690px;
+    padding: 100px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    text-align: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 650px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 11px 22px;
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    background: rgba(0, 217, 255, 0.07);
+
+    color: var(--aqua);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(50px, 9vw, 105px);
+    line-height: 1;
+    margin: 30px 0;
+
+    font-weight: 900;
+    letter-spacing: -3px;
+
+    background: linear-gradient(
+        120deg,
+        #ffffff,
+        #7fffd4,
+        #00d9ff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(
+        0 0 30px rgba(0, 217, 255, 0.25)
+    );
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* ==============================
+   CIRCULAR BOOK ANIMATION
+============================== */
+
+.book-orbit {
+    position: absolute;
+    width: 570px;
+    height: 570px;
+
+    top: 50%;
+    left: 50%;
+
+    margin-left: -285px;
+    margin-top: -285px;
+
+    border: 1px dashed rgba(127,255,212,0.13);
+    border-radius: 50%;
+
+    animation: orbit 35s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes orbit {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.orbit-position {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 0;
+    height: 0;
+
+    transform:
+        rotate(var(--angle))
+        translateX(285px);
+}
+
+/* Each book rotates around the center */
+
+.book {
+    position: absolute;
+    left: -47px;
+    top: -65px;
+
+    width: 94px;
+    height: 130px;
+
+    transform:
+        rotate(calc(-1 * var(--angle)));
+
+    animation: counterOrbit 35s linear infinite;
+
+    transform-style: preserve-3d;
+}
+
+@keyframes counterOrbit {
+    from {
+        transform: rotate(calc(-1 * var(--angle)));
+    }
+
+    to {
+        transform: rotate(
+            calc(-1 * var(--angle) - 360deg)
+        );
+    }
+}
+
+/* PREMIUM BOOK COVERS */
+
+.book-cover {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 5px 12px 12px 5px;
+
+    border-left: 9px solid rgba(0,0,0,0.5);
+    border-right: 4px solid rgba(255,255,255,0.2);
+    border-top: 1px solid rgba(255,255,255,0.4);
+
+    box-shadow:
+        8px 12px 25px rgba(0,0,0,0.7),
+        0 0 18px rgba(0,217,255,0.12);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    gap: 10px;
+
+    overflow: hidden;
+}
+
+.book-cover::before {
+    content: "";
+
+    position: absolute;
+    inset: 8px;
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 3px 8px 8px 3px;
+}
+
+.book-cover::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 13px;
+    left: 20px;
+    right: 12px;
+
+    height: 2px;
+    background: rgba(255,255,255,0.5);
+}
+
+.book-icon {
+    font-size: 29px;
+    filter: drop-shadow(0 3px 5px #0007);
+}
+
+.book-title {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: white;
+}
+
+.biology {
+    background: linear-gradient(135deg,#167b68,#063a32);
+}
+
+.chemistry {
+    background: linear-gradient(135deg,#007f9e,#083b55);
+}
+
+.physics {
+    background: linear-gradient(135deg,#2455bd,#101d55);
+}
+
+.english {
+    background: linear-gradient(135deg,#8b468d,#3d2057);
+}
+
+.hindi {
+    background: linear-gradient(135deg,#a78232,#514019);
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.btn {
+    display: inline-block;
+
+    padding: 14px 26px;
+
+    background: linear-gradient(
+        120deg,
+        var(--aqua),
+        var(--cyan)
+    );
+
+    border: none;
+    border-radius: 10px;
+
+    color: #031018;
+    font-weight: 900;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 25px rgba(0,217,255,0.4);
+}
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 40px 20px 100px;
+}
+
+h2 {
+    font-size: 30px;
+    margin: 40px 0 20px;
+}
+
+h2 span {
+    color: var(--aqua);
+}
+
+.glass {
+    background: var(--glass);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: 25px;
+    margin-bottom: 20px;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.3);
+}
+
+/* ==============================
+   DASHBOARD
+============================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+
+    color: var(--aqua);
+    font-size: 38px;
+
+    margin-top: 15px;
+}
+
+.stat small {
+    color: var(--muted);
+}
+
+/* ==============================
+   SUBJECTS
+============================== */
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 15px;
+}
+
+.subject {
+    background: rgba(0,217,255,0.05);
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    padding: 25px 10px;
+
+    text-align: center;
+    color: var(--aqua);
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.subject:hover {
+    transform: translateY(-7px);
+
+    background: rgba(0,217,255,0.13);
+
+    box-shadow:
+        0 10px 30px rgba(0,217,255,0.1);
+}
+
+.subject b {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+/* ==============================
+   FORM
+============================== */
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+label {
+    display: block;
+
+    color: var(--aqua);
+    font-size: 13px;
+
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+
+    padding: 13px;
+
+    background: #0b1a22;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: white;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--cyan);
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.secondary {
+    background: #18303b;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--aqua);
+
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+/* ==============================
+   TIMETABLE
+============================== */
+
+.days {
+    display: flex;
+    gap: 9px;
+
+    overflow-x: auto;
+    padding-bottom: 15px;
+}
+
+.day {
+    flex: 1;
+    min-width: 90px;
+
+    padding: 13px;
+
+    background: #10222c;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: white;
+    cursor: pointer;
+}
+
+.day.active {
+    background: var(--aqua);
+    color: #031018;
+    font-weight: 900;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 20px;
+    margin: 12px 0;
+
+    background: rgba(255,255,255,0.035);
+
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 4px solid var(--cyan);
+
+    border-radius: 12px;
+}
+
+.task.done {
+    border-left-color: #42df90;
+}
+
+.task h3 {
+    margin: 8px 0;
+}
+
+.task p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.task-tag {
+    color: var(--aqua);
+    font-size: 12px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.mini {
+    background: #15313b;
+    color: var(--aqua);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    padding: 10px;
+    cursor: pointer;
+}
+
+.mini:hover {
+    background: var(--aqua);
+    color: black;
+}
+
+/* ==============================
+   PROGRESS BAR
+============================== */
+
+.progress {
+    height: 14px;
+    background: #18303b;
+
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0;
+
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--cyan),
+        var(--aqua)
+    );
+
+    transition: width 0.6s ease;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    text-align: center;
+
+    padding: 30px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+============================== */
+
+@media(max-width:900px) {
+
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .subjects {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .fields {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:650px) {
+
+    .hero {
+        min-height: 590px;
+    }
+
+    .book-orbit {
+        width: 330px;
+        height: 330px;
+
+        margin-left: -165px;
+        margin-top: -165px;
+    }
+
+    .orbit-position {
+        transform:
+            rotate(var(--angle))
+            translateX(165px);
+    }
+
+    .book {
+        width: 60px;
+        height: 85px;
+
+        left: -30px;
+        top: -42px;
+
+        opacity: 0.55;
+    }
+
+    .book-icon {
+        font-size: 18px;
+    }
+
+    .book-title {
+        font-size: 7px;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+        letter-spacing: -1px;
+    }
+
+    .subjects {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .fields {
+        grid-template-columns: 1fr;
+    }
+
+    .task {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        padding: 16px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 12px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .book-orbit,
+    .book,
+    .orb {
+        animation: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="background">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+</div>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">
+        STUDY <span>DISTRICT</span>
+    </div>
+
+    <div>
+        <a href="#planner">Planner</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#progress">Progress</a>
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <!-- CIRCULAR MOVING BOOKS -->
+
+    <div class="book-orbit">
+
+        <div class="orbit-position" style="--angle:0deg">
+            <div class="book">
+                <div class="book-cover biology">
+                    <div class="book-icon">🧬</div>
+                    <div class="book-title">BIOLOGY</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="orbit-position" style="--angle:72deg">
+            <div class="book">
+                <div class="book-cover chemistry">
+                    <div class="book-icon">⚗️</div>
+                    <div class="book-title">CHEMISTRY</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="orbit-position" style="--angle:144deg">
+            <div class="book">
+                <div class="book-cover physics">
+                    <div class="book-icon">⚛️</div>
+                    <div class="book-title">PHYSICS</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="orbit-position" style="--angle:216deg">
+            <div class="book">
+                <div class="book-cover english">
+                    <div class="book-icon">📖</div>
+                    <div class="book-title">ENGLISH</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="orbit-position" style="--angle:288deg">
+            <div class="book">
+                <div class="book-cover hindi">
+                    <div class="book-icon">📚</div>
+                    <div class="book-title">HINDI</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-content">
+
+        <div class="badge">
+            YOUR PERSONAL STUDY UNIVERSE
+        </div>
+
+        <h1>
+            STUDY<br>DISTRICT
+        </h1>
+
+        <p>
+            Five subjects. One destination.
+            Plan your chapters, organize your schedule,
+            and build your academic success.
+        </p>
+
+        <a href="#planner" class="btn">
+            ENTER YOUR DISTRICT &rarr;
+        </a>
+
+    </div>
+
+</header>
+
+<!-- MAIN WEBSITE -->
+
+<main class="container">
+
+<!-- DASHBOARD -->
+
+<section>
+
+    <h2>Your <span>Dashboard</span></h2>
+
+    <div class="stats">
+
+        <div class="glass stat">
+            <small>Total Sessions</small>
+            <strong id="total">0</strong>
+        </div>
+
+        <div class="glass stat">
+            <small>Completed</small>
+            <strong id="done">0</strong>
+        </div>
+
+        <div class="glass stat">
+            <small>Pending</small>
+            <strong id="pending">0</strong>
+        </div>
+
+        <div class="glass stat">
+            <small>Progress</small>
+            <strong id="percent">0%</strong>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SUBJECTS -->
+
+<section>
+
+    <h2>Subject <span>Districts</span></h2>
+
+    <div class="subjects">
+
+        <button class="subject" data-subject="Biology">
+            <b>🧬</b>Biology
+        </button>
+
+        <button class="subject" data-subject="Chemistry">
+            <b>⚗️</b>Chemistry
+        </button>
+
+        <button class="subject" data-subject="Physics">
+            <b>⚛️</b>Physics
+        </button>
+
+        <button class="subject" data-subject="English">
+            <b>📖</b>English
+        </button>
+
+        <button class="subject" data-subject="Hindi">
+            <b>📚</b>Hindi
+        </button>
+
+    </div>
+
+</section>
+
+<!-- STUDY PLANNER -->
+
+<section id="planner">
+
+    <h2>Study <span>Planner</span></h2>
+
+    <div class="glass">
+
+        <h3 id="formTitle">
+            Add a Study Session
+        </h3>
+
+        <form id="form">
+
+            <div class="fields">
+
+                <div>
+                    <label for="subject">Subject</label>
+
+                    <select id="subject">
+                        <option>Biology</option>
+                        <option>Chemistry</option>
+                        <option>Physics</option>
+                        <option>English</option>
+                        <option>Hindi</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="topic">Chapter / Topic</label>
+
+                    <input
+                        id="topic"
+                        type="text"
+                        maxlength="100"
+                        placeholder="Enter chapter name"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="day">Day</label>
+
+                    <select id="day">
+                        <option>Monday</option>
+                        <option>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+                        <option>Friday</option>
+                        <option>Saturday</option>
+                        <option>Sunday</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="start">Start Time</label>
+                    <input id="start" type="time" required>
+                </div>
+
+                <div>
+                    <label for="end">End Time</label>
+                    <input id="end" type="time" required>
+                </div>
+
+                <div>
+                    <label for="priority">Priority</label>
+
+                    <select id="priority">
+                        <option>Normal</option>
+                        <option>Important</option>
+                        <option>High Priority</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+
+                <button class="btn" id="save" type="submit">
+                    Add Session
+                </button>
+
+                <button
+                    class="secondary"
+                    id="cancel"
+                    type="button"
+                    hidden
+                >
+                    Cancel Edit
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- TIMETABLE -->
+
+<section id="schedule">
+
+    <h2>Weekly <span>Timetable</span></h2>
+
+    <div class="glass">
+
+        <div class="days" id="days"></div>
+
+        <h3 id="dayTitle"></h3>
+
+        <div id="tasks"></div>
+
+    </div>
+
+</section>
+
+<!-- PROGRESS -->
+
+<section id="progress">
+
+    <h2>Completion <span>Tracker</span></h2>
+
+    <div class="glass">
+
+        <div class="progress">
+            <div class="fill" id="fill"></div>
+        </div>
+
+        <p class="muted" id="progressText">
+            No sessions added yet.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    STUDY DISTRICT |
+    Discipline. Consistency. Excellence.
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+(function () {
+
+"use strict";
+
+const names = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+];
+
+const storageKey = "study-district-aquamarine-v1";
+
+let items = [];
+
+let selected = names[
+    (new Date().getDay() + 6) % 7
+];
+
+let editingId = null;
+
+const get = id => document.getElementById(id);
+
+const form = get("form");
+
+/* LOAD SAVED DATA */
+
+try {
+
+    const saved = JSON.parse(
+        localStorage.getItem(storageKey) || "[]"
+    );
+
+    if (Array.isArray(saved)) {
+        items = saved.filter(item =>
+            item &&
+            typeof item.id === "string" &&
+            names.includes(item.day)
+        );
+    }
+
+} catch (error) {
+
+    items = [];
+
+}
+
+/* SAVE DATA */
+
+function saveData() {
+
+    try {
+
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(items)
+        );
+
+    } catch (error) {
+
+        alert("Browser storage is unavailable.");
+
+    }
+
+}
+
+/* RESET FORM */
+
+function resetForm() {
+
+    form.reset();
+
+    editingId = null;
+
+    get("day").value = selected;
+
+    get("formTitle").textContent =
+        "Add a Study Session";
+
+    get("save").textContent =
+        "Add Session";
+
+    get("cancel").hidden = true;
+
+}
+
+/* CREATE BUTTON */
+
+function createButton(text, callback) {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "mini";
+    button.textContent = text;
+
+    button.addEventListener("click", callback);
+
+    return button;
+
+}
+
+/* RENDER WEBSITE */
+
+function render() {
+
+    const completed = items.filter(
+        item => item.done
+    ).length;
+
+    const total = items.length;
+
+    const percentage = total
+        ? Math.round(completed / total * 100)
+        : 0;
+
+    get("total").textContent = total;
+
+    get("done").textContent = completed;
+
+    get("pending").textContent =
+        total - completed;
+
+    get("percent").textContent =
+        percentage + "%";
+
+    get("fill").style.width =
+        percentage + "%";
+
+    get("progressText").textContent =
+        completed + " of " + total +
+        " sessions completed.";
+
+    /* DAY BUTTONS */
+
+    const daysContainer = get("days");
+
+    daysContainer.replaceChildren();
+
+    names.forEach(day => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.className =
+            "day" +
+            (day === selected ? " active" : "");
+
+        button.textContent =
+            day.substring(0, 3);
+
+        button.addEventListener("click", () => {
+
+            selected = day;
+
+            render();
+
+        });
+
+        daysContainer.appendChild(button);
+
+    });
+
+    get("dayTitle").textContent =
+        selected + " Schedule";
+
+    /* STUDY SESSIONS */
+
+    const taskContainer = get("tasks");
+
+    taskContainer.replaceChildren();
+
+    const filtered = items
+        .filter(item => item.day === selected)
+        .sort((a, b) =>
+            a.start.localeCompare(b.start)
+        );
+
+    if (filtered.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty";
+
+        empty.textContent =
+            "No sessions scheduled for this day.";
+
+        taskContainer.appendChild(empty);
+
+    }
+
+    filtered.forEach(item => {
+
+        const card = document.createElement("div");
+
+        card.className =
+            "task" + (item.done ? " done" : "");
+
+        const info = document.createElement("div");
+
+        const tag = document.createElement("div");
+
+        tag.className = "task-tag";
+
+        tag.textContent =
+            item.subject + " | " + item.priority;
+
+        const title = document.createElement("h3");
+
+        title.textContent = item.topic;
+
+        const time = document.createElement("p");
+
+        time.textContent =
+            item.start + " - " + item.end +
+            " | " +
+            (item.done ? "Completed" : "Pending");
+
+        info.append(tag, title, time);
+
+        const actions = document.createElement("div");
+
+        actions.className = "actions";
+
+        /* COMPLETE BUTTON */
+
+        actions.appendChild(
+            createButton(
+                item.done ? "Undo" : "Complete",
+                () => {
+
+                    item.done = !item.done;
+
+                    saveData();
+
+                    render();
+
+                }
+            )
+        );
+
+        /* EDIT BUTTON */
+
+        actions.appendChild(
+            createButton("Edit", () => {
+
+                editingId = item.id;
+
+                get("subject").value = item.subject;
+                get("topic").value = item.topic;
+                get("day").value = item.day;
+                get("start").value = item.start;
+                get("end").value = item.end;
+                get("priority").value = item.priority;
+
+                get("formTitle").textContent =
+                    "Edit Study Session";
+
+                get("save").textContent =
+                    "Save Changes";
+
+                get("cancel").hidden = false;
+
+                get("planner").scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            })
+        );
+
+        /* DELETE BUTTON */
+
+        actions.appendChild(
+            createButton("Delete", () => {
+
+                if (!confirm("Delete this session?")) {
+                    return;
+                }
+
+                items = items.filter(
+                    entry => entry.id !== item.id
+                );
+
+                if (editingId === item.id) {
+                    resetForm();
+                }
+
+                saveData();
+
+                render();
+
+            })
+        );
+
+        card.append(info, actions);
+
+        taskContainer.appendChild(card);
+
+    });
+
+}
+
+/* ADD OR EDIT SESSION */
+
+form.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const subject = get("subject").value;
+
+    const topic = get("topic").value.trim();
+
+    const day = get("day").value;
+
+    const start = get("start").value;
+
+    const end = get("end").value;
+
+    const priority = get("priority").value;
+
+    if (!topic || !start || !end || end <= start) {
+
+        alert("Enter a topic and valid study times.");
+
+        return;
+
+    }
+
+    /* PREVENT OVERLAPPING SESSIONS */
+
+    const overlapping = items.some(item =>
+
+        item.day === day &&
+        item.id !== editingId &&
+        start < item.end &&
+        end > item.start
+
+    );
+
+    if (overlapping) {
+
+        alert(
+            "This time overlaps another session."
+        );
+
+        return;
+
+    }
+
+    if (editingId !== null) {
+
+        const item = items.find(
+            entry => entry.id === editingId
+        );
+
+        if (item) {
+
+            Object.assign(item, {
+                subject,
+                topic,
+                day,
+                start,
+                end,
+                priority
+            });
+
+        }
+
+    } else {
+
+        items.push({
+
+            id:
+                Date.now().toString() +
+                Math.random().toString(36).slice(2),
+
+            subject,
+            topic,
+            day,
+            start,
+            end,
+            priority,
+            done: false
+
+        });
+
+    }
+
+    selected = day;
+
+    saveData();
+
+    resetForm();
+
+    render();
+
+    get("schedule").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+/* CANCEL EDIT */
+
+get("cancel").addEventListener(
+    "click",
+    resetForm
+);
+
+/* SUBJECT CARD SELECTION */
+
+document.querySelectorAll(
+    "[data-subject]"
+).forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        get("subject").value =
+            button.dataset.subject;
+
+        get("planner").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    });
+
+});
+
+/* INITIALIZE */
+
+resetForm();
+
+render();
+
+})();
+
+</script>
+
+</body>
+</html>
